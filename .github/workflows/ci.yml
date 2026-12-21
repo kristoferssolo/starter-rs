@@ -37,15 +37,20 @@ jobs:
         run: cargo fetch --locked
       - name: Run just ${{ matrix.recipe }}
         run: just ${{ matrix.recipe }}
-  audit:
-    name: Audit
+  deny:
+    name: Deny
     if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/audit@v1
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Install Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Install just and cargo-deny
+        uses: jdx/mise-action@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          # The job summary reports findings; the token cannot write issues
-          createIssues: false
+          version: 2026.11.14
+          install_args: --locked just cargo-deny
+      - name: Run just deny
+        run: just deny

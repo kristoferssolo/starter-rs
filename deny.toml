@@ -1,0 +1,19 @@
+# Checked by `just deny` and CI; see https://embarkstudios.github.io/cargo-deny/
+[graph]
+all-features = true
+
+[advisories]
+# Vulnerable, unsound, and unmaintained crates fail by default; yanked versions fail too
+yanked = "deny"
+
+[licenses]
+# Covers clap, color-eyre, and their dependencies (unicode-ident needs Unicode-3.0)
+allow = ["Apache-2.0", "MIT", "Unicode-3.0"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

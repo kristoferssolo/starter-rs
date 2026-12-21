@@ -73,10 +73,10 @@ outdated:
 update:
     cargo update
 
-# Audit dependencies for known advisories
+# Check dependencies for advisories, licenses, bans, and sources
 [group("dependencies")]
-audit:
-    cargo audit
+deny:
+    cargo deny check
 
 # cliff.toml falls back to GITHUB_REPOSITORY for links when the branch has no upstream
 # Regenerate CHANGELOG.md; pass --tag vX.Y.Z to name unreleased changes

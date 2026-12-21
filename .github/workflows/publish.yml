@@ -72,15 +72,21 @@ jobs:
               echo "tag=v$version"
               echo "version=$version"
           } >>"$GITHUB_OUTPUT"
-  audit:
-    name: Audit
+  deny:
+    name: Deny
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: actions-rust-lang/audit@v1
+      - name: Install Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Install just and cargo-deny
+        uses: jdx/mise-action@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          version: 2026.11.14
+          install_args: --locked just cargo-deny
+      - name: Run just deny
+        run: just deny
   # Archives follow a cargo-binstall default name, so `cargo binstall`
   # finds them without `[package.metadata.binstall]`
   build-binaries:
@@ -146,7 +152,7 @@ jobs:
   publish:
     name: Publish to crates.io
     needs:
-      - audit
+      - deny
       - build-binaries
     runs-on: ubuntu-latest
     timeout-minutes: 25

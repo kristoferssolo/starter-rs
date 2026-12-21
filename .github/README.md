@@ -8,7 +8,7 @@ for Rust CLI crates. It provides:
 - strict Clippy lints (`pedantic`, `nursery`, and no panicking shortcuts)
 - a pinned toolchain in `rust-toolchain.toml` and pinned tools in `mise.toml`
 - a justfile whose `just check` matches CI
-- CI for formatting, Clippy, nextest, docs, and `cargo audit`
+- CI for formatting, Clippy, nextest, docs, and `cargo deny`
 - a tag-driven release that builds Linux and macOS binaries, publishes to
   crates.io through trusted publishing, and creates a GitHub release with
   notes from git-cliff
